@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seckill.product.mapper.SeckillLimitMapper">
+
+    <select id="selectByUserAndProduct" resultType="com.seckill.product.entity.SeckillLimit">
+        SELECT * FROM seckill_limit WHERE user_id = #{userId} AND product_id = #{productId}
+    </select>
+
+    <select id="selectByIpAndProduct" resultType="com.seckill.product.entity.SeckillLimit">
+        SELECT * FROM seckill_limit WHERE ip_address = #{ipAddress} AND product_id = #{productId}
+    </select>
+
+    <update id="incrementPurchaseCount">
+        UPDATE seckill_limit 
+        SET purchase_count = purchase_count + 1 
+        WHERE user_id = #{userId} AND product_id = #{productId}
+    </update>
+
+    <update id="incrementPurchaseCountByIp">
+        UPDATE seckill_limit 
+        SET purchase_count = purchase_count + 1 
+        WHERE ip_address = #{ipAddress} AND product_id = #{productId}
+    </update>
+</mapper>

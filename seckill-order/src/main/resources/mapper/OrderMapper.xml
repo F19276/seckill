@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seckill.order.mapper.OrderMapper">
+
+    <select id="selectByUserId" resultType="com.seckill.order.entity.Order">
+        SELECT * FROM `order` WHERE user_id = #{userId} ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByOrderNo" resultType="com.seckill.order.entity.Order">
+        SELECT * FROM `order` WHERE order_no = #{orderNo}
+    </select>
+
+    <select id="countByUserAndProduct" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM `order` WHERE user_id = #{userId} AND product_id = #{productId}
+    </select>
+</mapper>

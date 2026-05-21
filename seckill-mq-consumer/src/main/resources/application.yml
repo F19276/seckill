@@ -1,0 +1,47 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: seckill-mq-consumer
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: public
+        group: DEFAULT_GROUP
+        enabled: true
+      config:
+        server-addr: localhost:8848
+        namespace: public
+        file-extension: yaml
+        enabled: true
+    loadbalancer:
+      ribbon:
+        enabled: false
+  stream:
+    rocketmq:
+      binder:
+        name-server: localhost:9876
+        access-key: rocketmq
+        secret-key: rocketmq
+    bindings:
+      seckillInput:
+        destination: seckill-topic
+        content-type: application/json
+        consumer:
+          concurrency: 5
+          maxAttempts: 3
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seckill.product.mapper.ProductMapper">
+
+    <select id="selectSeckillProducts" resultType="com.seckill.product.entity.Product">
+        SELECT * FROM product WHERE status = 1 AND seckill_status = 1
+        ORDER BY start_time DESC
+    </select>
+
+    <select id="selectByIdForUpdate" resultType="com.seckill.product.entity.Product">
+        SELECT * FROM product WHERE id = #{id} FOR UPDATE
+    </select>
+
+    <update id="updateSeckillStock">
+        UPDATE product 
+        SET seckill_stock = seckill_stock - #{quantity} 
+        WHERE id = #{id} AND seckill_stock >= #{quantity}
+    </update>
+
+    <update id="decrementSeckillStock">
+        UPDATE product 
+        SET seckill_stock = seckill_stock - 1 
+        WHERE id = #{id} AND seckill_stock > 0
+    </update>
+
+    <update id="resetSeckillStock">
+        UPDATE product 
+        SET seckill_stock = stock 
+        WHERE id = #{id}
+    </update>
+</mapper>

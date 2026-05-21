@@ -1,0 +1,72 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: seckill-product
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: public
+        group: DEFAULT_GROUP
+        enabled: true
+      config:
+        server-addr: localhost:8848
+        namespace: public
+        file-extension: yaml
+        enabled: true
+        refresh-enabled: true
+    sentinel:
+      enabled: true
+      transport:
+        dashboard: localhost:8080
+      eager: true
+    loadbalancer:
+      ribbon:
+        enabled: false
+  rocketmq:
+    name-server: localhost:9876
+    producer:
+      group: seckill-product-producer
+      enable-msg-trace: true
+      access-key: rocketmq
+      secret-key: rocketmq
+  stream:
+    rocketmq:
+      binder:
+        name-server: localhost:9876
+        access-key: rocketmq
+        secret-key: rocketmq
+    bindings:
+      seckillOutput:
+        destination: seckill-topic
+        content-type: application/json
+  datasource:
+    url: jdbc:mysql://localhost:3306/seckill_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath*:mapper/**/*.xml
+
+zipkin:
+  base-url: http://localhost:9411
+  discovery-client-enabled: false
+
+sleuth:
+  sampler:
+    probability: 1.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always

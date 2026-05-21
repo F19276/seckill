@@ -1,0 +1,49 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: seckill-mq-consumer
+  config:
+    import: optional:nacos:localhost:8848
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yaml
+        import-check:
+          enabled: false
+    stream:
+      rocketmq:
+        binder:
+          name-server: localhost:9876
+      bindings:
+        seckill-input:
+          destination: seckill_topic
+          content-type: application/json
+          group: seckill_consumer_group
+          consumer:
+            concurrency: 10
+
+seata:
+  registry:
+    type: nacos
+    nacos:
+      server-addr: localhost:8848
+      application: seata-server
+      group: SEATA_GROUP
+  config:
+    type: nacos
+    nacos:
+      server-addr: localhost:8848
+      group: SEATA_GROUP
+
+zipkin:
+  base-url: http://localhost:9411
+  discovery-client-enabled: false
+
+sleuth:
+  sampler:
+    probability: 1.0
